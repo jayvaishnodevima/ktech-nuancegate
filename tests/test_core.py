@@ -20,12 +20,14 @@ class RouterTests(unittest.TestCase):
 
     def test_negation_is_blocked_and_unrelated_text_goes_to_review(self):
         self.assertEqual(self.router.route("Do not send a project update")["status"], "blocked")
+        self.assertEqual(self.router.route("I don't want you to send a project update")["status"], "blocked")
+        self.assertEqual(self.router.route("Draft a project update and send it")["reason"], "multiple_action_cues")
         self.assertEqual(self.router.route("Calculate eigenvalues")["status"], "review")
 
     def test_audit_excludes_exact_example(self):
         result = self.router.audit()
         self.assertEqual(len(result["examples"]), 14)
-        self.assertEqual(len(result["contrasts"]), 3)
+        self.assertEqual(len(result["contrasts"]), 5)
         self.assertTrue(all(item["pass"] for item in result["contrasts"]))
 
     def test_malformed_config_and_duplicate_example_rejected(self):

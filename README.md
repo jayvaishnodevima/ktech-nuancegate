@@ -26,7 +26,7 @@ The repository also works without installation: `python -m nuancegate.cli --conf
 
 ## Configure your own intents
 
-Copy `examples/nuancegate.json`. Define at least two intents, with two or more labeled examples each. `requires` is a list of regular expressions; at least one must match a proposed route. `blocks` and `global_blocks` veto matching requests. `slots` maps names to required regular expressions; a named `value` capture group selects the slot value. `thresholds.min_similarity` and `thresholds.min_margin` control abstention. The defaults are 0.30 and 0.05; tune them on your data.
+Copy `examples/nuancegate.json`. Define at least two intents, with two or more labeled examples each. `requires` is a list of regular expressions; at least one must match a proposed route. When multiple intents with required action cues match, the request goes to review. `blocks` and `global_blocks` veto matching requests. `slots` maps names to required regular expressions; a named `value` capture group selects the slot value. `thresholds.min_similarity` and `thresholds.min_margin` control abstention. The defaults are 0.30 and 0.05; tune them on your data.
 
 For example:
 

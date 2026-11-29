@@ -148,6 +148,8 @@ class Router:
             eligible.append(item["name"])
         if not eligible:
             return {"status": "review", "intent": None, "reason": "no_eligible_intent", "candidates": []}
+        if len(eligible) > 1 and all(item.get("requires") for item in self.config["intents"] if item["name"] in eligible):
+            return {"status": "review", "intent": None, "reason": "multiple_action_cues", "candidates": [{"intent": name} for name in eligible]}
         query = vector(features(text), self.idf)
         best: dict[str, tuple[float, str]] = defaultdict(lambda: (0.0, ""))
         for (name, example), row in zip(self.rows, self.vectors):
