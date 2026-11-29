@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ktech-nuancegate"
+version = "0.1.0"
+description = "Local NLP intent routing with abstention, rules, and contrast-pair audits"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "K Tech Corporation"}]
+
+[project.scripts]
+nuancegate = "nuancegate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nuancegate*"]

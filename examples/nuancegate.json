@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "thresholds": {"min_similarity": 0.18, "min_margin": 0.025},
+  "global_blocks": ["\\b(?:do not|don't|never)\\s+(?:send|email|deliver|draft|write|compose|prepare)\\b"],
+  "intents": [
+    {
+      "name": "draft",
+      "examples": [
+        "Draft a project update",
+        "Write an email update",
+        "Compose a short message",
+        "Prepare an email draft",
+        "Write a client note",
+        "Draft a short message",
+        "Compose a message for the team"
+      ],
+      "requires": ["\\b(?:draft|write|compose|prepare)\\b"],
+      "blocks": ["\\b(?:do not|don't|never)\\s+(?:draft|write|compose|prepare)\\b"]
+    },
+    {
+      "name": "send",
+      "examples": [
+        "Send a project update",
+        "Email the client an update",
+        "Deliver the status report",
+        "Send a message to the team",
+        "Email an update now",
+        "Send the status report",
+        "Deliver a report to the team"
+      ],
+      "requires": ["\\b(?:send|deliver)\\b", "(?:^|\\bplease\\s+)email\\b"],
+      "blocks": ["\\b(?:do not|don't|never)\\s+(?:send|email|deliver)\\b"]
+    }
+  ],
+  "contrasts": [
+    {"base": "Draft a project update", "variant": "Send a project update", "expect": "different"},
+    {"base": "Write an email update", "variant": "Please write an email update", "expect": "same"},
+    {"base": "Send a project update", "variant": "Do not send a project update", "expect": "variant_abstains"}
+  ]
+}
